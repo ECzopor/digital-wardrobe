@@ -1,0 +1,50 @@
+//this is my first project with Qt, therefore I will take some notes (they are NOT AI, I wrote them myslef as exercie; however i did use internet and chatbots to get some of my answers)
+//REMBER: to toggle text go to: EDIT ->ADVANCED
+
+//TO DO:
+//-> mkae the top/pants/item functions into one
+//->add this to github, so it wont get lost in the sauce
+//->figure out the path catching and emiting (top picker) (how to get my white shirt to display in main window??)
+
+#ifndef MAINWINDOW_H //this "idndef" (if not defined) is to check if  this file wasn't already included
+#define MAINWINDOW_H
+
+#include <QMainWindow> //this is a "blueprint" from QT - thank to it main window has status bar and so on
+#include "top_picker.h" //this is mine >:]
+#include "pants_picker.h"
+#include "item_picker.h"
+
+QT_BEGIN_NAMESPACE //namespace (like std) but for Ui
+namespace Ui {
+class MainWindow; //this is not the same class that is below, this one is just for the visuals; no real logic
+}
+QT_END_NAMESPACE
+
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT //so my buttons work; DONT DELETE
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override; //override, bc QMainWindow also has a destruktor, but we want to use this destruktor
+
+private slots: //special QT feature: this etykieta tells the compiler that those functions are used bby buttons
+    void on_top_main_clicked();
+    void on_top_2_clicked();
+    void on_top_3_clicked();
+
+    void on_pants_main_clicked();
+    void on_pants_2_clicked();
+    void on_pants_3_clicked();
+
+    void on_item_main_clicked();
+    void on_item_2_clicked();
+    void on_item_3_clicked();
+
+private:
+    Ui::MainWindow *ui; //pointer to UI
+    Top_picker *top; //pointer to my tops
+    Pants_picker *pants;
+    Item_picker *item;
+};
+#endif // MAINWINDOW_H
