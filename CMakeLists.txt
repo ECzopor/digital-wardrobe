@@ -27,6 +27,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         top_picker.h top_picker.cpp top_picker.ui
         pants_picker.h pants_picker.cpp pants_picker.ui
         item_picker.h item_picker.cpp item_picker.ui
+        myownwidget.h myownwidget.cpp myownwidget.ui
+        uploadwindow.h uploadwindow.cpp uploadwindow.ui
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET digital-wardrobe APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
