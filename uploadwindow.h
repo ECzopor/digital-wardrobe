@@ -16,16 +16,18 @@ public:
     ~UploadWindow();
     QString get_topname(); //getter for safty:]
     QString get_path_name();
+    void change_test(bool x);
+    bool get_test() const;
 
 private slots:
     void on_lineEdit_editingFinished();
-
     void on_pushButton_clicked();
 
 private:
     Ui::UploadWindow *ui;
     QString topname;
     QString path_name;
+    bool test;
 };
 
 #endif // UPLOADWINDOW_H

@@ -2,11 +2,12 @@
 //REMBER: to toggle text go to: EDIT ->ADVANCED
 
 //TO DO:
+//->LEARN ABOUT JSON
 //-> mkae the top/pants/item functions into one
 //->figure out the path catching and emiting (top picker) (how to get my white shirt to display in main window??)
 //->how to later delte MyOwnWidget (the top gets lost/destroyed/error while making it)
 //-> make a look up bar in top picker
-
+//->make function loadClothes from json
 #ifndef MAINWINDOW_H //this "idndef" (if not defined) is to check if  this file wasn't already included
 #define MAINWINDOW_H
 

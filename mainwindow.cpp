@@ -32,6 +32,7 @@ MainWindow::~MainWindow()
 void MainWindow::on_top_main_clicked()
 {
     top->show();
+    QDebug
 }
 void MainWindow::on_top_2_clicked()
 {
