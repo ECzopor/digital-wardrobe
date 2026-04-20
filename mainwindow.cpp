@@ -12,7 +12,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->pants_main->setText("MAIN\nPANTS");
     ui->item_main->setText("MAIN\nITEM");
 
-    top = new Top_picker(this);
+    top = new Top_picker(this); //maybe do this without new actually
+    //UWAGA - JEZELI BEDZIESZ LADOWAC ZDJECIA W KONSTUKTORZE TOP PICKER ZMIEN, ZEBY WSKAZNIK TOP LADOWAL SIE DOPIERO W MOMENCIE GDY KLIKNIESZ GOZIK
     top->setModal(true); //blokuje glowne okno, gdy top picker jest otwarty
 
     pants = new Pants_picker(this);
@@ -32,7 +33,6 @@ MainWindow::~MainWindow()
 void MainWindow::on_top_main_clicked()
 {
     top->show();
-    QDebug
 }
 void MainWindow::on_top_2_clicked()
 {
