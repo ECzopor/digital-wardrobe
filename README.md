@@ -5,6 +5,7 @@ I'm making a Desktop app that will help me organize my clothes:]
 I'm using C++ with QT
 
 TO DO:
+
 -MOST RECENT: go over the plan in my own widget on clicked() - i have a detailed process for getting the clothes into the main window
 - add a section with the cathegory
 - how to save the fits?
