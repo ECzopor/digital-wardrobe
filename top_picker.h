@@ -21,6 +21,7 @@ class Top_picker : public QDialog
 public:
     explicit Top_picker(QWidget *parent = nullptr);
     ~Top_picker();
+    void load_widgets(); //maybe i should make this private??
 
 private slots:
     void on_adding_top_clicked();

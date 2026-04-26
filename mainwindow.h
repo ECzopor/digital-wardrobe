@@ -8,6 +8,8 @@
 //->how to later delte MyOwnWidget (the top gets lost/destroyed/error while making it)
 //-> make a look up bar in top picker
 //->make function loadClothes from json
+//what should be private what not?
+//what should be const what not?
 #ifndef MAINWINDOW_H //this "idndef" (if not defined) is to check if  this file wasn't already included
 #define MAINWINDOW_H
 

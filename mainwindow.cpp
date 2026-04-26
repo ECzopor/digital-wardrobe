@@ -32,14 +32,17 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_top_main_clicked()
 {
+    top->set_button("top_main");
     top->show();
 }
 void MainWindow::on_top_2_clicked()
 {
+    top->set_button("top_2");
     top->show();
 }
 void MainWindow::on_top_3_clicked()
 {
+    top->set_button("top_3");
     top->show();
 }
 

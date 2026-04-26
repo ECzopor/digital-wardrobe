@@ -69,7 +69,7 @@ border-radius: 10px;</string>
      <number>5</number>
     </property>
     <item>
-     <widget class="QPushButton" name="pushButton_3">
+     <widget class="QPushButton" name="pushButton">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
         <horstretch>25</horstretch>
@@ -97,7 +97,7 @@ border-radius: 10px;</string>
      </widget>
     </item>
     <item alignment="Qt::AlignmentFlag::AlignHCenter">
-     <widget class="QLabel" name="label_3">
+     <widget class="QLabel" name="label">
       <property name="styleSheet">
        <string notr="true">font: 500 10pt &quot;Ubuntu&quot;;
 background-color: rgb(229, 139, 157);
