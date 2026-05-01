@@ -23,7 +23,11 @@ public:
     ~Top_picker();
     void load_widgets(); //maybe i should make this private??
 
+signals:
+    void widgetTopSelected(QString style, QString name);
+
 private slots:
+    void handleSelection(QString style, QString name); //from myOwnWidget
     void on_adding_top_clicked();
 
 private:

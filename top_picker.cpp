@@ -99,6 +99,7 @@ void Top_picker::load_widgets()
             for (auto [key, value] : json_obj.asKeyValueRange()) {
                 qDebug() << key << "->" << value;
                 MyOwnWidget *widget = new MyOwnWidget(this);
+                connect(widget, &MyOwnWidget::selected, this, &Top_picker::handleSelection);
                 widget->change_image(value.toString());
                 widget->change_name(key.toString());
                 //now all we need to do is put those widgets into the gird
@@ -114,6 +115,11 @@ void Top_picker::load_widgets()
         }
     }
 
+}
+
+void Top_picker::handleSelection(QString style, QString name)
+{
+    emit widgetTopSelected(style, name);
 }
 
 void Top_picker::on_adding_top_clicked()

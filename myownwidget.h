@@ -17,6 +17,9 @@ public:
     void change_image(QString path);
     void change_name(QString name);
 
+signals:
+    void selected(QString style, QString name);
+
 private slots:
     void on_pushButton_clicked();
 

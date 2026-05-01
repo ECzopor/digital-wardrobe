@@ -31,8 +31,13 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override; //override, bc QMainWindow also has a destruktor, but we want to use this destruktor
+    void set_button(QPushButton* x);
+    QPushButton* get_button()const;
+
 
 private slots: //special QT feature: this etykieta tells the compiler that those functions are used bby buttons
+    void setTop (QString style, QString name); //from topPicker
+
     void on_top_main_clicked();
     void on_top_2_clicked();
     void on_top_3_clicked();
@@ -50,5 +55,6 @@ private:
     Top_picker *top; //pointer to my tops
     Pants_picker *pants;
     Item_picker *item;
+    QPushButton* button;
 };
 #endif // MAINWINDOW_H

@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->item_main->setText("MAIN\nITEM");
 
     top = new Top_picker(this); //maybe do this without new actually
+    connect(top, &Top_picker::widgetTopSelected, this, &MainWindow::setTop);
     //UWAGA - JEZELI BEDZIESZ LADOWAC ZDJECIA W KONSTUKTORZE TOP PICKER ZMIEN, ZEBY WSKAZNIK TOP LADOWAL SIE DOPIERO W MOMENCIE GDY KLIKNIESZ GOZIK
     top->setModal(true); //blokuje glowne okno, gdy top picker jest otwarty
 
@@ -30,19 +31,36 @@ MainWindow::~MainWindow()
     delete pants;
 }
 
+void MainWindow::set_button (QPushButton*	x)
+{
+    this->button = x;
+}
+
+QPushButton* MainWindow::get_button() const
+{
+    return this->button;
+}
+
+void MainWindow::setTop(QString style, QString name)
+{
+    get_button()->setStyleSheet(style);
+    get_button()->setText("");
+    //later you need to save style and name to saved.json
+    top->close();
+}
 void MainWindow::on_top_main_clicked()
 {
-    top->set_button("top_main");
+    set_button(qobject_cast<QPushButton*>(sender()));
     top->show();
 }
 void MainWindow::on_top_2_clicked()
 {
-    top->set_button("top_2");
+    set_button(qobject_cast<QPushButton*>(sender()));
     top->show();
 }
 void MainWindow::on_top_3_clicked()
 {
-    top->set_button("top_3");
+    set_button(qobject_cast<QPushButton*>(sender()));
     top->show();
 }
 

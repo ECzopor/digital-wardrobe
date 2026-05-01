@@ -30,6 +30,20 @@ void MyOwnWidget::change_name(QString name)
 }
 void MyOwnWidget::on_pushButton_clicked()
 {
+    QString style = ui->pushButton->styleSheet();
+    QString name = ui->label->text();
+    emit selected(style, name);
+
+
+
+    //QString ans = ui->pushButton->styleSheet();
+    //ans = ans.slice()//Qstring
+    //we still need to somehow save it
+    //maybe an alternative version is to somehow send a signal when closing?
+    //will have a list of all choosen tops and then if the user clicks save the list will get added to the saved.json?
+
+
+
     //1) save the widget somehow: bc we want the acces to the name and image?
     //         (you will need to check if anythign was choose, set null in constructor, and then check in main if its not null)
     //          (you will also need this to save the fav fits so keep this in mind)
@@ -37,5 +51,6 @@ void MyOwnWidget::on_pushButton_clicked()
     //3) set the image of the button in main window
     //4) remember that this is a kid of toppicker (will deleting top destroy this?
     //5)HOW TO KNOW WHICH BUTTON'S IMAGE TO CHANGE
+
 }
 
