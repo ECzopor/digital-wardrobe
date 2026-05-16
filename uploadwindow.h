@@ -14,7 +14,7 @@ class UploadWindow : public QDialog
 public:
     explicit UploadWindow(QWidget *parent = nullptr);
     ~UploadWindow();
-    QString get_topname(); //getter for safty:]
+    QString get_cloth_name(); //getter for safty:]
     QString get_path_name();
     void change_test(bool x);
     bool get_test() const;

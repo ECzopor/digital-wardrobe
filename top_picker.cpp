@@ -4,6 +4,12 @@
 #include <QJsonParseError>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QtGui/QImage> //used while coping the image to change size in RAM once and not every time i load the app
+
+//13 sekund -> 10 ubran
+//jka to porawic:
+//1) 17 sekund -> po dodatnia update:(
+//2)
 
 //QUESTIONS TO CHECK OUT:
 //How does QFile works?
@@ -66,7 +72,9 @@ Top_picker::~Top_picker()
 
 void Top_picker::load_widgets()
 {
+
     qDebug() << "started to load";
+    this->setUpdatesEnabled(false);
     //mamy path do jsona w QString json_path;
     //PLAN
     //Qstring ->  Qfile -> QJsonDocument -> QJsonObject -> iterate (get the name and the path to image)  -> i want to use MyOwnWidget class and use its functions to put the image and name on the widget. -> now how do I put the widgnets to the top picker UI in the grind space i made?
@@ -114,6 +122,7 @@ void Top_picker::load_widgets()
             }
         }
     }
+    this->setUpdatesEnabled(true);
 
 }
 
@@ -127,7 +136,7 @@ void Top_picker::on_adding_top_clicked()
 
     if(upload->exec() == QDialog::Accepted) //QDialog is a class with a Enum segment where Accepted = 1 and Rejected = 0; function exec() return 1 when we clicked the green check mark and 0 when we clicked the red X
     {
-        QString name = upload->get_topname();
+        QString name = upload->get_cloth_name();
         QString image_path = upload->get_path_name();
         if(name != "" && image_path !="")
         {
@@ -136,7 +145,13 @@ void Top_picker::on_adding_top_clicked()
             QFileInfo info(plik_zrodlowy);
             QString filename = info.fileName();
             QString destination = image_folder_path +"/"+filename;
-            QFile::copy(image_path, destination);
+            //QFile::copy(image_path, destination);
+            //so now we wan to change the image??
+            QImage image;
+            image.load(image_path);
+            QImage image_correct_size = image.scaled(200, 200, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+            image_correct_size.save(destination);
+
 
 
             //now lets make a new json

@@ -3,7 +3,7 @@
 
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent) //konstruktor rodzica
+    : QDialog(parent) //konstruktor rodzica
     , ui(new Ui::MainWindow) //tworzenie nowego obiektu z namespace Ui i przypsianei go to wskaznika ui (patrz: etykieta private z tej klasy)
 {
     ui->setupUi(this); //funkcja wygenerowana przez qt wedlug tego co wyklikalam (kolorki itp) w Designerze
@@ -18,10 +18,16 @@ MainWindow::MainWindow(QWidget *parent)
     top->setModal(true); //blokuje glowne okno, gdy top picker jest otwarty
 
     pants = new Pants_picker(this);
+    connect(pants, &Pants_picker::widgetPantsSelected, this, &MainWindow::setPants);
     pants->setModal(true);
 
     item = new Item_picker(this);
+    connect(item, &Item_picker::widgetItemSelected, this, &MainWindow::setItem);
     item->setModal(true);
+
+
+    this->showMaximized();
+    ui->gridLayout->setAlignment(Qt::AlignCenter);
 }
 
 MainWindow::~MainWindow()
@@ -48,6 +54,21 @@ void MainWindow::setTop(QString style, QString name)
     //later you need to save style and name to saved.json
     top->close();
 }
+
+void MainWindow::setPants(QString style, QString name)
+{
+    get_button()->setStyleSheet(style);
+    get_button()->setText("");
+    pants->close();
+}
+
+void MainWindow::setItem(QString style, QString name)
+{
+    get_button()->setStyleSheet(style);
+    get_button()->setText("");
+    item->close();
+}
+
 void MainWindow::on_top_main_clicked()
 {
     set_button(qobject_cast<QPushButton*>(sender()));
@@ -67,28 +88,34 @@ void MainWindow::on_top_3_clicked()
 
 void MainWindow::on_pants_main_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     pants->show();
 }
 void MainWindow::on_pants_2_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     pants->show();
 }
 void MainWindow::on_pants_3_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     pants->show();
 }
 
 
 void MainWindow::on_item_main_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     item->show();
 }
 void MainWindow::on_item_2_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     item->show();
 }
 void MainWindow::on_item_3_clicked()
 {
+    set_button(qobject_cast<QPushButton*>(sender()));
     item->show();
 }
 

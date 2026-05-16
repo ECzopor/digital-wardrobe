@@ -10,7 +10,7 @@
 //->make function loadClothes from json
 //what should be private what not?
 //what should be const what not?
-#ifndef MAINWINDOW_H //this "idndef" (if not defined) is to check if  this file wasn't already included
+#ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
 #include <QMainWindow> //this is a "blueprint" from QT - thank to it main window has status bar and so on
@@ -24,7 +24,7 @@ class MainWindow; //this is not the same class that is below, this one is just f
 }
 QT_END_NAMESPACE
 
-class MainWindow : public QMainWindow
+class MainWindow : public QDialog
 {
     Q_OBJECT //so my buttons work; DONT DELETE
 
@@ -37,6 +37,8 @@ public:
 
 private slots: //special QT feature: this etykieta tells the compiler that those functions are used bby buttons
     void setTop (QString style, QString name); //from topPicker
+    void setPants (QString style, QString name);
+    void setItem (QString style, QString name);
 
     void on_top_main_clicked();
     void on_top_2_clicked();
@@ -55,6 +57,6 @@ private:
     Top_picker *top; //pointer to my tops
     Pants_picker *pants;
     Item_picker *item;
-    QPushButton* button;
+    QPushButton *button;
 };
 #endif // MAINWINDOW_H

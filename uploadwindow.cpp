@@ -16,7 +16,7 @@ UploadWindow::~UploadWindow()
     delete ui;
 }
 
-QString UploadWindow::get_topname()
+QString UploadWindow::get_cloth_name()
 {
     return topname;
 }
