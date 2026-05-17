@@ -25,6 +25,37 @@ MainWindow::MainWindow(QWidget *parent)
     connect(item, &Item_picker::widgetItemSelected, this, &MainWindow::setItem);
     item->setModal(true);
 
+    //teraz tu bedzie JSON WASHING MACHINE:
+    app_path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation); //get path where the OS will let me write data into
+    QDir dir_app(app_path); //turn stirng Qstring into QDir (why couldnt i just keep Qdir from the get go? -> bc QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) return a string and i want to sue Qt dir)
+    if(!dir_app.exists())
+    {
+        qDebug() << "made app folder";
+        dir_app.mkpath("."); //create path if its not there? what is this for? shouldnt QStandardPaths::writableLocation(QStandardPaths::AppDataLocation); alwaywas return sth? -> Not always it can return just a location, but it wont make a folder for u
+    }
+
+    json_washing_path = dir_app.filePath("washing.json");
+
+    QFile file_json (json_washing_path);
+    if(!file_json.exists())
+    {
+        if(file_json.open(QIODevice::WriteOnly)) { //QFile to prawnuk QIODevice
+            file_json.write("{}"); // zeby nie wywalilo bledu ze json pusty
+            file_json.close();
+        }
+    }
+
+    //ADD SAVED.JSON
+    json_saved_path = dir_app.filePath("saved.json");
+
+    QFile file_json_saved (json_saved_path);
+    if(!file_json_saved.exists())
+    {
+        if(file_json_saved.open(QIODevice::WriteOnly)) { //QFile to prawnuk QIODevice
+            file_json_saved.write("{}"); // zeby nie wywalilo bledu ze json pusty
+            file_json_saved.close();
+        }
+    }
 
     this->showMaximized();
     ui->gridLayout->setAlignment(Qt::AlignCenter);
@@ -49,9 +80,10 @@ QPushButton* MainWindow::get_button() const
 
 void MainWindow::setTop(QString style, QString name)
 {
+    //WAIT ISN'T
     get_button()->setStyleSheet(style);
     get_button()->setText("");
-    //later you need to save style and name to saved.json
+    used.push_back(std::make_pair(style, name));
     top->close();
 }
 
@@ -117,5 +149,15 @@ void MainWindow::on_item_3_clicked()
 {
     set_button(qobject_cast<QPushButton*>(sender()));
     item->show();
+}
+
+
+void MainWindow::on_washButton_clicked()
+{
+    //trzeba bedzie zrobic jsona z washing machine w konstruktorze mainwindow
+    //zapisac do jsona i w sumie tyle
+    //potem w oknie bedziemy loadowac z jsona i wtedy usuwac gdy ktos kliknie w to do:]
+    //przy klikaniu trzeba bedzie zapisac path i name do tego jsona
+
 }
 

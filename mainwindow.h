@@ -15,6 +15,8 @@
 
 #include <QMainWindow> //this is a "blueprint" from QT - thank to it main window has status bar and so on
 #include "top_picker.h" //this is mine >:]
+#include <utility>
+#include <vector>
 #include "pants_picker.h"
 #include "item_picker.h"
 
@@ -52,11 +54,19 @@ private slots: //special QT feature: this etykieta tells the compiler that those
     void on_item_2_clicked();
     void on_item_3_clicked();
 
+    void on_washButton_clicked();
+
 private:
     Ui::MainWindow *ui; //pointer to UI
     Top_picker *top; //pointer to my tops
     Pants_picker *pants;
     Item_picker *item;
     QPushButton *button;
+    //FOR WASHING JSON: //TO DO!!! dont reapet the code in tops, just pass the app path in konsturktor
+    QString app_path;
+    QString json_washing_path;
+    //FOR SAVED FITS
+    QString json_saved_path;
+    std::vector<std::pair<QString, QString>> used; //we will keep the current choice here
 };
 #endif // MAINWINDOW_H
