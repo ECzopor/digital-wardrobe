@@ -30,6 +30,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         myownwidget.h myownwidget.cpp myownwidget.ui
         uploadwindow.h uploadwindow.cpp uploadwindow.ui
         startup.h startup.cpp startup.ui
+        washingwindow.h washingwindow.cpp washingwindow.ui
+        washwidget.h washwidget.cpp washwidget.ui
 
     )
 # Define target properties for Android with Qt 6 as:

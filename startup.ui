@@ -36,6 +36,25 @@ color: rgb(36, 31, 49);</string>
      <string>CHOOSE AN OUTFIT</string>
     </property>
    </widget>
+   <widget class="QPushButton" name="pushButton_2">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>180</y>
+      <width>231</width>
+      <height>181</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 13pt &quot;Ubuntu&quot;;
+color: rgb(36, 31, 49);
+font: 500 10pt &quot;Ubuntu&quot;;
+background-color: rgb(214, 185, 99);</string>
+    </property>
+    <property name="text">
+     <string>WASH LIST</string>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

@@ -26,3 +26,10 @@ void StartUp::on_pushButton_clicked()
     main->showMaximized();
 }
 
+
+void StartUp::on_pushButton_2_clicked()
+{
+    wash = new washingWindow;
+    wash->show();
+}
+

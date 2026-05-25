@@ -1,5 +1,8 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include <QJsonParseError>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 
 MainWindow::MainWindow(QWidget *parent)
@@ -11,6 +14,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->top_main->setText("MAIN\nTOP"); //this works, but im not sure if it's the most "professional" way to do it
     ui->pants_main->setText("MAIN\nPANTS");
     ui->item_main->setText("MAIN\nITEM");
+
+    used.clear();
 
     top = new Top_picker(this); //maybe do this without new actually
     connect(top, &Top_picker::widgetTopSelected, this, &MainWindow::setTop);
@@ -91,6 +96,7 @@ void MainWindow::setPants(QString style, QString name)
 {
     get_button()->setStyleSheet(style);
     get_button()->setText("");
+    used.push_back(std::make_pair(style, name));
     pants->close();
 }
 
@@ -98,6 +104,11 @@ void MainWindow::setItem(QString style, QString name)
 {
     get_button()->setStyleSheet(style);
     get_button()->setText("");
+    used.push_back(std::make_pair(style, name));
+    for(int i =0; i < used.size(); i++)
+    {
+        qDebug() << used[i] << '\n';
+    }
     item->close();
 }
 
@@ -154,10 +165,48 @@ void MainWindow::on_item_3_clicked()
 
 void MainWindow::on_washButton_clicked()
 {
-    //trzeba bedzie zrobic jsona z washing machine w konstruktorze mainwindow
-    //zapisac do jsona i w sumie tyle
-    //potem w oknie bedziemy loadowac z jsona i wtedy usuwac gdy ktos kliknie w to do:]
-    //przy klikaniu trzeba bedzie zapisac path i name do tego jsona
+    //przy klikaniu trzeba bedzie zapisac vector used do tego jsona:
+    for(auto i = used.begin(); i != used.end(); i++)
+    {
+        QString style = i->first;
+        QString name = i->second;
 
+        QFile file_json(json_washing_path);
+
+        if(file_json.open(QIODevice::ReadWrite)) {
+            QByteArray bytes = file_json.readAll();//we want to get the file to RAM
+            file_json.close();
+
+            QJsonParseError json_error;
+            QJsonDocument json_final = QJsonDocument::fromJson(bytes, &json_error); //uruchamia paerser ktory umie interpretowac JSON
+            //this is just for debugging:
+            if(json_error.error != QJsonParseError::NoError)
+            {
+                qDebug() << "Er in json parsing" << json_error.errorString();
+                return;
+            }
+            else
+            {
+                qDebug() << "getting the pic WORKS^^";
+            }
+
+            if(json_final.isObject())
+            {
+                QJsonObject json_object = json_final.object();
+                json_object[name] =style; // mozesz tez uzyczc insert
+                json_final.setObject(json_object); //so we can only modify the object and then we hace to return it to QJsonDocument? thi sfeel slike a VERY round about way of doing this
+
+                if(file_json.open(QIODevice::WriteOnly))
+                    file_json.write(json_final.toJson()); // zeby nie wywalilo bledu ze json pusty
+                file_json.close();
+            }
+        }
+        else
+        {
+            qDebug() << "fucked sth up with object json (its not an object?)";
+        }
+    }
+
+    ui->washButton->setStyleSheet("background-color: rgb(151, 72, 87);");
 }
 

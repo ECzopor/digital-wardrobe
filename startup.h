@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "mainwindow.h"
+#include "washingwindow.h"
 
 namespace Ui {
 class StartUp;
@@ -19,9 +20,12 @@ public:
 private slots:
     void on_pushButton_clicked();
 
+    void on_pushButton_2_clicked();
+
 private:
     Ui::StartUp *ui;
     MainWindow* main;
+    washingWindow* wash;
 };
 
 #endif // STARTUP_H
