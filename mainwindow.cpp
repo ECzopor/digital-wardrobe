@@ -5,7 +5,7 @@
 #include <QJsonObject>
 
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(QString app, QString washing, QString saved, QWidget *parent)
     : QDialog(parent) //konstruktor rodzica
     , ui(new Ui::MainWindow) //tworzenie nowego obiektu z namespace Ui i przypsianei go to wskaznika ui (patrz: etykieta private z tej klasy)
 {
@@ -30,37 +30,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(item, &Item_picker::widgetItemSelected, this, &MainWindow::setItem);
     item->setModal(true);
 
-    //teraz tu bedzie JSON WASHING MACHINE:
-    app_path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation); //get path where the OS will let me write data into
-    QDir dir_app(app_path); //turn stirng Qstring into QDir (why couldnt i just keep Qdir from the get go? -> bc QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) return a string and i want to sue Qt dir)
-    if(!dir_app.exists())
-    {
-        qDebug() << "made app folder";
-        dir_app.mkpath("."); //create path if its not there? what is this for? shouldnt QStandardPaths::writableLocation(QStandardPaths::AppDataLocation); alwaywas return sth? -> Not always it can return just a location, but it wont make a folder for u
-    }
-
-    json_washing_path = dir_app.filePath("washing.json");
-
-    QFile file_json (json_washing_path);
-    if(!file_json.exists())
-    {
-        if(file_json.open(QIODevice::WriteOnly)) { //QFile to prawnuk QIODevice
-            file_json.write("{}"); // zeby nie wywalilo bledu ze json pusty
-            file_json.close();
-        }
-    }
-
-    //ADD SAVED.JSON
-    json_saved_path = dir_app.filePath("saved.json");
-
-    QFile file_json_saved (json_saved_path);
-    if(!file_json_saved.exists())
-    {
-        if(file_json_saved.open(QIODevice::WriteOnly)) { //QFile to prawnuk QIODevice
-            file_json_saved.write("{}"); // zeby nie wywalilo bledu ze json pusty
-            file_json_saved.close();
-        }
-    }
+    this->app_path = app;
+    this->json_saved_path = saved;
+    this->json_washing_path = washing;
 
     this->showMaximized();
     ui->gridLayout->setAlignment(Qt::AlignCenter);
@@ -193,11 +165,10 @@ void MainWindow::on_washButton_clicked()
             if(json_final.isObject())
             {
                 QJsonObject json_object = json_final.object();
-                json_object[name] =style; // mozesz tez uzyczc insert
-                json_final.setObject(json_object); //so we can only modify the object and then we hace to return it to QJsonDocument? thi sfeel slike a VERY round about way of doing this
-
+                json_object[style] = name; // mozesz tez uzyczc insert
+                json_final.setObject(json_object); //so are we updating the json final now (RAM)
                 if(file_json.open(QIODevice::WriteOnly))
-                    file_json.write(json_final.toJson()); // zeby nie wywalilo bledu ze json pusty
+                    file_json.write(json_final.toJson()); // so we are again updating the file (DYSK)
                 file_json.close();
             }
         }

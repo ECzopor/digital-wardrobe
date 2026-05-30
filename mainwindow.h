@@ -31,7 +31,7 @@ class MainWindow : public QDialog
     Q_OBJECT //so my buttons work; DONT DELETE
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QString app, QString washing, QString saved, QWidget *parent = nullptr);
     ~MainWindow() override; //override, bc QMainWindow also has a destruktor, but we want to use this destruktor
     void set_button(QPushButton* x);
     QPushButton* get_button()const;

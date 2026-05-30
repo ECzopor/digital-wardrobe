@@ -26,6 +26,11 @@ private:
     Ui::StartUp *ui;
     MainWindow* main;
     washingWindow* wash;
+
+    //the files:
+    QString app_path;
+    QString json_washing_path;
+    QString json_saved_path;
 };
 
 #endif // STARTUP_H
