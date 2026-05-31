@@ -190,6 +190,7 @@ void MainWindow::on_saveButton_clicked()
     saved_info->show();
 
     std::vector<QString> help;
+    std::vector<QString> help2;
     QString title, pora_roku;
 
     if(saved_info->exec() == QDialog::Accepted)
@@ -200,6 +201,7 @@ void MainWindow::on_saveButton_clicked()
 
         for(auto i =0; i < used.size(); i++)
         {
+            help2.push_back(used[i].second);
             help.push_back(used[i].first);
         }
     }
@@ -220,9 +222,15 @@ void MainWindow::on_saveButton_clicked()
             {
                 json_help.append(item);
             }
+            QJsonArray json_help2;
+            for(const auto&item : help2)
+            {
+                json_help2.append(item);
+            }
             QJsonObject title_details;
             title_details["pora_roku"] = pora_roku;
             title_details["images"] = json_help;
+            title_details["names"] = json_help2;
             ///
             json_object[title] = title_details;
             json_final.setObject(json_object);

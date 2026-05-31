@@ -1,0 +1,36 @@
+#include "savedwidget.h"
+#include "ui_savedwidget.h"
+
+SavedWidget::SavedWidget(QString json, QWidget *parent)
+    : QWidget(parent)
+    , ui(new Ui::SavedWidget)
+{
+    ui->setupUi(this);
+    this->setAutoFillBackground(true); //for the background
+    json_path = json;
+}
+
+SavedWidget::~SavedWidget()
+{
+    delete ui;
+}
+
+void SavedWidget::change_title(QString str)
+{
+    ui->pushButton->setText(str);
+}
+
+void SavedWidget::change_dsc(QString str)
+{
+    ui->label_2->setText(str);
+    ui->label_2->setWordWrap(true);
+}
+
+
+void SavedWidget::on_pushButton_clicked()
+{
+    example = new SavedExapmle(json_path, ui->pushButton->text(), this);
+    example->show();
+
+}
+

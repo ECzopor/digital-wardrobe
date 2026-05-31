@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "mainwindow.h"
 #include "washingwindow.h"
+#include "savedwindow.h"
 
 namespace Ui {
 class StartUp;
@@ -22,10 +23,14 @@ private slots:
 
     void on_pushButton_2_clicked();
 
+    void on_pushButton_3_clicked();
+
 private:
     Ui::StartUp *ui;
     MainWindow* main;
     washingWindow* wash;
+    SavedWindow* save;
+
 
     //the files:
     QString app_path;

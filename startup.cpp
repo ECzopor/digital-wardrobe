@@ -55,6 +55,8 @@ StartUp::~StartUp()
         delete main;
     }
     delete ui;
+    delete wash;
+    delete save;
 }
 
 void StartUp::on_pushButton_clicked()
@@ -68,5 +70,12 @@ void StartUp::on_pushButton_2_clicked()
 {
     wash = new washingWindow(json_washing_path);
     wash->show();
+}
+
+
+void StartUp::on_pushButton_3_clicked()
+{
+    save = new SavedWindow(json_saved_path);
+    save->show();
 }
 
