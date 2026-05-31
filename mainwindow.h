@@ -19,6 +19,7 @@
 #include <vector>
 #include "pants_picker.h"
 #include "item_picker.h"
+#include "savedinfo.h"
 
 QT_BEGIN_NAMESPACE //namespace (like std) but for Ui
 namespace Ui {
@@ -56,6 +57,8 @@ private slots: //special QT feature: this etykieta tells the compiler that those
 
     void on_washButton_clicked();
 
+    void on_saveButton_clicked();
+
 private:
     Ui::MainWindow *ui; //pointer to UI
     Top_picker *top; //pointer to my tops
@@ -68,5 +71,6 @@ private:
     //FOR SAVED FITS
     QString json_saved_path;
     std::vector<std::pair<QString, QString>> used; //we will keep the current choice here
+    SavedInfo* saved_info;
 };
 #endif // MAINWINDOW_H

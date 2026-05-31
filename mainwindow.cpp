@@ -3,6 +3,7 @@
 #include <QJsonParseError>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonArray>
 
 
 MainWindow::MainWindow(QString app, QString washing, QString saved, QWidget *parent)
@@ -179,5 +180,60 @@ void MainWindow::on_washButton_clicked()
     }
 
     ui->washButton->setStyleSheet("background-color: rgb(151, 72, 87);");
+}
+
+
+void MainWindow::on_saveButton_clicked()
+{
+    saved_info = new SavedInfo();
+    saved_info->setModal(true);
+    saved_info->show();
+
+    std::vector<QString> help;
+    QString title, pora_roku;
+
+    if(saved_info->exec() == QDialog::Accepted)
+    {
+        title = saved_info->get_title();
+        pora_roku = saved_info->get_pora_roku();
+
+
+        for(auto i =0; i < used.size(); i++)
+        {
+            help.push_back(used[i].first);
+        }
+    }
+
+    QFile json_file(json_saved_path);
+
+    if(json_file.open(QIODevice::ReadWrite)) {
+        QByteArray bytes = json_file.readAll();
+        json_file.close();
+
+        QJsonDocument json_final = QJsonDocument::fromJson(bytes);
+        if(json_final.isObject())
+        {
+            QJsonObject json_object = json_final.object();
+            ///
+            QJsonArray json_help;
+            for(const auto&item : help)
+            {
+                json_help.append(item);
+            }
+            QJsonObject title_details;
+            title_details["pora_roku"] = pora_roku;
+            title_details["images"] = json_help;
+            ///
+            json_object[title] = title_details;
+            json_final.setObject(json_object);
+
+
+            if(json_file.open(QIODevice::WriteOnly))
+                json_file.write(json_final.toJson());
+            json_file.close();
+        }
+    }
+
+    ui->saveButton->setStyleSheet("background-color: rgb(151, 72, 87);");
 }
 
