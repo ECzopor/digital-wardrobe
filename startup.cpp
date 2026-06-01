@@ -1,5 +1,10 @@
 #include "startup.h"
 #include "ui_startup.h"
+#include <QSettings> //for the API
+#include <QCoreApplication>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
 
 StartUp::StartUp(QWidget *parent)
     : QMainWindow(parent)
@@ -43,7 +48,8 @@ StartUp::StartUp(QWidget *parent)
             file_json_saved.close();
         }
     }
-
+    qDebug() << "WE ARE CHECKING WEATHER";
+    check_weather();
     this->showMaximized();
 }
 
@@ -57,6 +63,7 @@ StartUp::~StartUp()
     delete ui;
     delete wash;
     delete save;
+    delete manager;
 }
 
 void StartUp::on_pushButton_clicked()
@@ -77,5 +84,98 @@ void StartUp::on_pushButton_3_clicked()
 {
     save = new SavedWindow(json_saved_path);
     save->show();
+}
+
+void StartUp::change_temputure(double temp)
+{
+    QString str = QString::number(temp, 'f', 1) + "°C";
+    ui->label->setText(str);
+}
+
+void StartUp::change_weather_image(int dsc)
+{
+    qDebug() << "HEREEEEEEE" << dsc;
+    if(200 <= dsc && dsc <300)
+    {
+        //BURZA X
+        ui->weather_image->setStyleSheet("image: url(:/images/thunder-blob.png);");
+    }
+    else if(300 <= dsc && dsc <600)
+    {
+        //DESZCZ X
+        ui->weather_image->setStyleSheet("image: url(:/images/rain-blob.png);");
+    }
+    else if(600 <= dsc && dsc <700)
+    {
+        //ŚNIEG X
+        ui->weather_image->setStyleSheet("image: url(:/images/snow-blob.png);");
+    }
+    else if(700 <= dsc && dsc <800)
+    {
+        //ATMOSFERA
+        ui->weather_image->setStyleSheet("image: url(:/images/fog-blob.png);");
+    }
+    else if(dsc == 800)
+    {
+        //BEZCHMURNE NIEBO X
+        ui->weather_image->setStyleSheet("image: url(:/images/sun-blob.png);");
+    }
+    else
+    {
+        qDebug() << "we are in the chmury";
+        //CHMURY X
+        ui->weather_image->setStyleSheet("image: url(:/images/cloud-blob.png);");
+    }
+
+}
+
+void StartUp::have_reply()
+{
+    qDebug() << "WE HAVE A REPLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+    if (reply->error() == QNetworkReply::NoError) {
+        jsonResponse = reply->readAll();
+        qDebug() << "Dane:" << jsonResponse;
+        //now lets change the tmep and the image
+        QJsonDocument json_doc = QJsonDocument::fromJson(jsonResponse);
+        QJsonObject json_obj = json_doc.object();
+
+        double temp = json_obj["main"].toObject()["temp"].toDouble();
+        this->change_temputure(temp);
+
+        int weatherDescription = json_obj["weather"].toArray()[0].toObject()["id"].toInt();
+        this->change_weather_image(weatherDescription);
+    }
+    else
+    {
+        qDebug() << "oh no:[";
+    }
+
+    reply->deleteLater();
+    reply = nullptr;
+}
+
+void StartUp::check_weather()
+{
+    qDebug() << "WE ARE CHECKING WEATHER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+    QString path_to_ini = QCoreApplication::applicationDirPath() + "/config.ini";
+    QSettings settings(path_to_ini, QSettings::IniFormat);
+
+    QString api_key = settings.value("API/WeatherKey").toString();
+    QString zpi_code = settings.value("CITY/ZipCode").toString();
+    QString country_code = settings.value("CITY/CountryCode").toString();
+
+    QString url = QString("https://api.openweathermap.org/data/2.5/weather?zip=%1,%2&appid=%3&units=metric").arg(zpi_code).arg(country_code).arg(api_key);
+
+    manager = new QNetworkAccessManager(this);
+    //tu zrobie connect (tak robi QT documantation)
+    connect(manager, &QNetworkAccessManager::finished, this, &StartUp::have_reply);
+    reply = manager->get(QNetworkRequest(QUrl(url)));
+    qDebug() << "AT THE EMD OF CHECKING WEATHER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+}
+
+
+void StartUp::on_weather_image_clicked()
+{
+
 }
 

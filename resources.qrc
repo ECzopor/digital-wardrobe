@@ -5,5 +5,14 @@
         <file>images/kratka.jpg</file>
         <file>images/kropka.jpg</file>
         <file>images/yellow.jpg</file>
+        <file>images/cloud-blob.png</file>
+        <file>images/fog-blob.png</file>
+        <file>images/thunder-blob.png</file>
+        <file>images/sun-blob.png</file>
+        <file>images/rain-blob.png</file>
+        <file>images/snow-blob.png</file>
+        <file>images/yellow-bow-blob.png</file>
+        <file>images/basic-blob.png</file>
+        <file>images/rainbow-bow-blob.png</file>
     </qresource>
 </RCC>

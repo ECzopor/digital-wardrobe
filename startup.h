@@ -2,6 +2,8 @@
 #define STARTUP_H
 
 #include <QMainWindow>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
 #include "mainwindow.h"
 #include "washingwindow.h"
 #include "savedwindow.h"
@@ -20,10 +22,14 @@ public:
 
 private slots:
     void on_pushButton_clicked();
-
     void on_pushButton_2_clicked();
-
     void on_pushButton_3_clicked();
+
+    void change_temputure(double temp);
+    void change_weather_image(int dsc);
+
+    void have_reply();
+    void check_weather();
 
 private:
     Ui::StartUp *ui;
@@ -31,11 +37,16 @@ private:
     washingWindow* wash;
     SavedWindow* save;
 
-
     //the files:
     QString app_path;
     QString json_washing_path;
     QString json_saved_path;
+
+    //for API:
+    QNetworkAccessManager* manager;
+    QNetworkReply* reply;
+    QByteArray jsonResponse;
+
 };
 
 #endif // STARTUP_H

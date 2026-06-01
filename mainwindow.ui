@@ -167,12 +167,12 @@ color: rgb(0, 0, 0);
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/yellow.jpg);
+          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
 color: rgb(0, 0, 0);
 font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
          <property name="text">
-          <string>ITEM MAIN</string>
+          <string/>
          </property>
         </widget>
        </item>
@@ -197,12 +197,12 @@ font: 700 16pt &quot;Ubuntu&quot;;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/yellow.jpg);
+          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
 color: rgb(0, 0, 0);
 font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
          <property name="text">
-          <string>ITEM 2</string>
+          <string/>
          </property>
         </widget>
        </item>
@@ -258,12 +258,12 @@ color: rgb(0, 0, 0);
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/yellow.jpg);
+          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
 color: rgb(0, 0, 0);
 font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
          <property name="text">
-          <string>ITEM 3</string>
+          <string/>
          </property>
         </widget>
        </item>
