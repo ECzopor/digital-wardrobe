@@ -36,6 +36,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         savedwindow.h savedwindow.cpp savedwindow.ui
         savedwidget.h savedwidget.cpp savedwidget.ui
         savedexapmle.h savedexapmle.cpp savedexapmle.ui
+        weatherpopup.h weatherpopup.cpp weatherpopup.ui
 
     )
 # Define target properties for Android with Qt 6 as:

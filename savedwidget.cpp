@@ -26,6 +26,10 @@ void SavedWidget::change_dsc(QString str)
     ui->label_2->setWordWrap(true);
 }
 
+void SavedWidget::change_style_sheet(QString str)
+{
+    ui->label_2->setStyleSheet(str);
+}
 
 void SavedWidget::on_pushButton_clicked()
 {

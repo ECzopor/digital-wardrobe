@@ -12,9 +12,9 @@ MainWindow::MainWindow(QString app, QString washing, QString saved, QWidget *par
 {
     ui->setupUi(this); //funkcja wygenerowana przez qt wedlug tego co wyklikalam (kolorki itp) w Designerze
 
-    ui->top_main->setText("MAIN\nTOP"); //this works, but im not sure if it's the most "professional" way to do it
-    ui->pants_main->setText("MAIN\nPANTS");
-    ui->item_main->setText("MAIN\nITEM");
+    // ui->top_main->setText("MAIN\nTOP"); //this works, but im not sure if it's the most "professional" way to do it
+    // ui->pants_main->setText("MAIN\nPANTS");
+    // ui->item_main->setText("MAIN\nITEM");
 
     used.clear();
 

@@ -7,6 +7,7 @@
 #include "mainwindow.h"
 #include "washingwindow.h"
 #include "savedwindow.h"
+#include "weatherpopup.h"
 
 namespace Ui {
 class StartUp;
@@ -31,11 +32,14 @@ private slots:
     void have_reply();
     void check_weather();
 
+    void on_weather_image_clicked();
+
 private:
     Ui::StartUp *ui;
     MainWindow* main;
     washingWindow* wash;
     SavedWindow* save;
+    WeatherPopUp* wearher_pop_up;
 
     //the files:
     QString app_path;

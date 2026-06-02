@@ -64,6 +64,7 @@ StartUp::~StartUp()
     delete wash;
     delete save;
     delete manager;
+    delete wearher_pop_up;
 }
 
 void StartUp::on_pushButton_clicked()
@@ -134,15 +135,17 @@ void StartUp::have_reply()
     qDebug() << "WE HAVE A REPLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
     if (reply->error() == QNetworkReply::NoError) {
         jsonResponse = reply->readAll();
-        qDebug() << "Dane:" << jsonResponse;
+        //qDebug() << "Dane:" << jsonResponse;
         //now lets change the tmep and the image
         QJsonDocument json_doc = QJsonDocument::fromJson(jsonResponse);
         QJsonObject json_obj = json_doc.object();
+        QJsonArray json_big_boy = json_obj["list"].toArray();
+        QJsonObject json_first_log = json_big_boy[0].toObject();
 
-        double temp = json_obj["main"].toObject()["temp"].toDouble();
+        double temp = json_first_log["main"].toObject()["temp"].toDouble();
         this->change_temputure(temp);
 
-        int weatherDescription = json_obj["weather"].toArray()[0].toObject()["id"].toInt();
+        int weatherDescription = json_first_log["weather"].toArray()[0].toObject()["id"].toInt();
         this->change_weather_image(weatherDescription);
     }
     else
@@ -164,7 +167,7 @@ void StartUp::check_weather()
     QString zpi_code = settings.value("CITY/ZipCode").toString();
     QString country_code = settings.value("CITY/CountryCode").toString();
 
-    QString url = QString("https://api.openweathermap.org/data/2.5/weather?zip=%1,%2&appid=%3&units=metric").arg(zpi_code).arg(country_code).arg(api_key);
+    QString url = QString("https://api.openweathermap.org/data/2.5/forecast?zip=%1,%2&appid=%3&units=metric").arg(zpi_code).arg(country_code).arg(api_key);
 
     manager = new QNetworkAccessManager(this);
     //tu zrobie connect (tak robi QT documantation)
@@ -176,6 +179,10 @@ void StartUp::check_weather()
 
 void StartUp::on_weather_image_clicked()
 {
+    qDebug() <<"you clicked the button";
+    wearher_pop_up = new WeatherPopUp(jsonResponse, this);
+    qDebug() <<"are we here??";
 
+    wearher_pop_up->show();
 }
 

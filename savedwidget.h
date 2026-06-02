@@ -16,6 +16,7 @@ public:
     explicit SavedWidget(QString json, QWidget *parent = nullptr);
     void change_title(QString str);
     void change_dsc(QString str);
+    void change_style_sheet(QString str);
     ~SavedWidget();
 
 private slots:

@@ -104,9 +104,9 @@ color: rgb(229, 104, 149);</string>
     <item>
      <widget class="QLabel" name="label_2">
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(229, 104, 149);
-color: rgb(98, 11, 84);
-font: 700 10pt &quot;Ubuntu&quot;;</string>
+       <string notr="true">color: rgb(98, 11, 84);
+font: 700 10pt &quot;Ubuntu&quot;;
+background-color: rgb(101, 137, 192);</string>
       </property>
       <property name="text">
        <string>LIST OF CLOTHES</string>

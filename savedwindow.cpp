@@ -20,6 +20,26 @@ SavedWindow::~SavedWindow()
     delete ui;
 }
 
+QString style_based_on_pora(QString pora)
+{
+    if(pora == "lato")
+    {
+        return "color: rgb(98, 11, 84); font: 700 10pt \"Ubuntu\"; background-color: rgb(236, 169, 68);";
+    }
+    else if(pora == "wiosna")
+    {
+        return "color: rgb(98, 11, 84); font: 700 10pt \"Ubuntu\"; background-color: rgb(82, 169, 74);";
+    }
+    else if (pora == "jesien")
+    {
+        return "color: rgb(98, 11, 84); font: 700 10pt \"Ubuntu\"; background-color: rgb(208, 79, 35);";
+    }
+    else
+    {
+        return "color: rgb(98, 11, 84); font: 700 10pt \"Ubuntu\"; background-color: rgb(101, 137, 192);";
+    }
+}
+
 void SavedWindow::load_widgets()
 {
     QFile json_file(json_path);
@@ -41,6 +61,11 @@ void SavedWindow::load_widgets()
                 SavedWidget *widget = new SavedWidget(json_path, this);
                 widget->change_title(key.toString());
                 QJsonObject title_details = value.toObject();
+
+                QString pora_roku = title_details["pora_roku"].toString();
+                QString style = style_based_on_pora(pora_roku);
+                widget->change_style_sheet(style);
+
                 const QJsonArray names_array = title_details["names"].toArray();
                 QString str = "";
                 for(const QJsonValue &val : names_array)
