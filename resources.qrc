@@ -14,5 +14,13 @@
         <file>images/yellow-bow-blob.png</file>
         <file>images/basic-blob.png</file>
         <file>images/rainbow-bow-blob.png</file>
+        <file>images/real-item-blob.png</file>
+        <file>images/krata-blob.png</file>
+        <file>images/knit-blob.png</file>
+        <file>images/dot-blob.png</file>
+        <file>images/star-blob.png</file>
+        <file>images/pastel-button-blob.png</file>
+        <file>images/green-button-blob.png</file>
+        <file>images/red-blob.png</file>
     </qresource>
 </RCC>

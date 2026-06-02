@@ -55,8 +55,8 @@ font: 700 18pt &quot;Ubuntu&quot;;</string>
        <property name="spacing">
         <number>30</number>
        </property>
-       <item row="0" column="1">
-        <widget class="QPushButton" name="top_2">
+       <item row="2" column="0">
+        <widget class="QPushButton" name="item_main">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
            <horstretch>200</horstretch>
@@ -76,12 +76,42 @@ font: 700 18pt &quot;Ubuntu&quot;;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">color: rgb(0, 0, 0);
-font: 700 16pt &quot;Ubuntu&quot;;
-image: url(:/images/kropka.jpg);</string>
+          <string notr="true">background-image: url(:/images/real-item-blob.png);
+color: rgb(0, 0, 0);
+font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
          <property name="text">
-          <string>TOP 2</string>
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QPushButton" name="item_3">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-image: url(:/images/real-item-blob.png);
+color: rgb(0, 0, 0);
+font: 700 16pt &quot;Ubuntu&quot;;</string>
+         </property>
+         <property name="text">
+          <string/>
          </property>
         </widget>
        </item>
@@ -106,70 +136,10 @@ image: url(:/images/kropka.jpg);</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">color: rgb(0, 0, 0);
-font: 700 16pt &quot;Ubuntu&quot;;
-image: url(:/images/kropka.jpg);</string>
-         </property>
-         <property name="text">
-          <string> MAIN TOP</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="2">
-        <widget class="QPushButton" name="pants_3">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">image: url(:/images/gwiazda.jpg);
+          <string notr="true">border-image: url(:/images/krata-blob.png);
 font: 700 16pt &quot;Ubuntu&quot;;
 color: rgb(0, 0, 0);
 </string>
-         </property>
-         <property name="text">
-          <string>PANTS 3</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QPushButton" name="item_main">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
-color: rgb(0, 0, 0);
-font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
          <property name="text">
           <string/>
@@ -197,7 +167,7 @@ font: 700 16pt &quot;Ubuntu&quot;;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
+          <string notr="true">background-image: url(:/images/real-item-blob.png);
 color: rgb(0, 0, 0);
 font: 700 16pt &quot;Ubuntu&quot;;</string>
          </property>
@@ -227,18 +197,18 @@ font: 700 16pt &quot;Ubuntu&quot;;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/kropka.jpg);
+          <string notr="true">border-image: url(:/images/krata-blob.png);
 font: 700 16pt &quot;Ubuntu&quot;;
 color: rgb(0, 0, 0);
 </string>
          </property>
          <property name="text">
-          <string>TOP 3</string>
+          <string/>
          </property>
         </widget>
        </item>
-       <item row="2" column="2">
-        <widget class="QPushButton" name="item_3">
+       <item row="1" column="1">
+        <widget class="QPushButton" name="pants_2">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
            <horstretch>200</horstretch>
@@ -258,9 +228,70 @@ color: rgb(0, 0, 0);
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">border-image: url(:/images/yellow-bow-blob.png);
+          <string notr="true">font: 700 16pt &quot;Ubuntu&quot;;
+border-image: url(:/images/green-button-blob.png);
+color: rgb(0, 0, 0);</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QPushButton" name="top_2">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border-image: url(:/images/krata-blob.png);
+font: 700 16pt &quot;Ubuntu&quot;;
 color: rgb(0, 0, 0);
-font: 700 16pt &quot;Ubuntu&quot;;</string>
+</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QPushButton" name="pants_3">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font: 700 16pt &quot;Ubuntu&quot;;
+border-image: url(:/images/green-button-blob.png);
+color: rgb(0, 0, 0);</string>
          </property>
          <property name="text">
           <string/>
@@ -288,42 +319,12 @@ font: 700 16pt &quot;Ubuntu&quot;;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/gwiazda.jpg);
-font: 700 16pt &quot;Ubuntu&quot;;
+          <string notr="true">font: 700 16pt &quot;Ubuntu&quot;;
+border-image: url(:/images/green-button-blob.png);
 color: rgb(0, 0, 0);</string>
          </property>
          <property name="text">
-          <string>MAIN PANTS</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="QPushButton" name="pants_2">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">image: url(:/images/gwiazda.jpg);
-font: 700 16pt &quot;Ubuntu&quot;;
-color: rgb(0, 0, 0);</string>
-         </property>
-         <property name="text">
-          <string>PANTS 2</string>
+          <string/>
          </property>
         </widget>
        </item>
