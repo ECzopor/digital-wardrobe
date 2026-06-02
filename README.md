@@ -1,4 +1,4 @@
-#DIGITAL WARDROBE
+# DIGITAL WARDROBE
 
 I made a Desktop app that will help me organize my clothes:] Project for educational purposes. But also FUN. 
 
