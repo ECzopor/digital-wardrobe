@@ -72,5 +72,6 @@ private:
     QString json_saved_path;
     std::vector<std::pair<QString, QString>> used; //we will keep the current choice here
     SavedInfo* saved_info;
+    QString outfits_image_folder_path;
 };
 #endif // MAINWINDOW_H

@@ -15,6 +15,8 @@ public:
     explicit SavedInfo(QWidget *parent = nullptr);
     QString get_title();
     QString get_pora_roku();
+    QString get_path_name();
+    bool get_test() const;
     ~SavedInfo();
 
 private slots:
@@ -28,10 +30,17 @@ private slots:
 
     void on_lineEdit_editingFinished();
 
+    void on_pushButton_clicked();
+
+
+
 private:
     Ui::SavedInfo *ui;
     QString pora_roku;
     QString title;
+
+    QString path_name;
+    bool test;
 };
 
 #endif // SAVEDINFO_H

@@ -55,16 +55,18 @@ void SavedWindow::load_widgets()
             QJsonObject json_obj = json_final.object();
             int row =0;
             int col =0;
-            int max_col =2;
+            int max_col =3;
 
             for (auto [key, value] : json_obj.asKeyValueRange()) {
                 SavedWidget *widget = new SavedWidget(json_path, this);
                 widget->change_title(key.toString());
                 QJsonObject title_details = value.toObject();
-
                 QString pora_roku = title_details["pora_roku"].toString();
                 QString style = style_based_on_pora(pora_roku);
                 widget->change_style_sheet(style);
+
+                QString outfit_pic = title_details["outfit_image"].toString();
+                widget->change_outfit_pic(outfit_pic);
 
                 const QJsonArray names_array = title_details["names"].toArray();
                 QString str = "";

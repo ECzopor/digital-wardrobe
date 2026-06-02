@@ -31,6 +31,12 @@ void SavedWidget::change_style_sheet(QString str)
     ui->label_2->setStyleSheet(str);
 }
 
+void SavedWidget::change_outfit_pic(QString str)
+{
+    qDebug() << "we are here and: " << str << '\n';
+    ui->pushButton_2->setStyleSheet(str);
+}
+
 void SavedWidget::on_pushButton_clicked()
 {
     example = new SavedExapmle(json_path, ui->pushButton->text(), this);

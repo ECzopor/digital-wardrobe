@@ -17,6 +17,8 @@ public:
     void change_title(QString str);
     void change_dsc(QString str);
     void change_style_sheet(QString str);
+    void change_outfit_pic(QString str);
+
     ~SavedWidget();
 
 private slots:

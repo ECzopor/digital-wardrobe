@@ -35,6 +35,22 @@ MainWindow::MainWindow(QString app, QString washing, QString saved, QWidget *par
     this->json_saved_path = saved;
     this->json_washing_path = washing;
 
+    app_path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir dir_app(app_path);
+    if(!dir_app.exists())
+    {
+        qDebug() << "made app folder";
+        dir_app.mkpath(".");
+    }
+
+    outfits_image_folder_path = dir_app.filePath("outfits_images");
+    QDir dir_image(outfits_image_folder_path);
+    if(!dir_image.exists())
+    {
+        qDebug() << "made outfits_images folder";
+        dir_image.mkpath(".");
+    }
+
     this->showMaximized();
     ui->gridLayout->setAlignment(Qt::AlignCenter);
 }
@@ -192,11 +208,30 @@ void MainWindow::on_saveButton_clicked()
     std::vector<QString> help;
     std::vector<QString> help2;
     QString title, pora_roku;
+    QString style;
 
     if(saved_info->exec() == QDialog::Accepted)
     {
         title = saved_info->get_title();
         pora_roku = saved_info->get_pora_roku();
+        QString image_path = saved_info->get_path_name();
+
+        if(title == "" || image_path == "")
+        {
+            return;
+        }
+
+        QFile plik_zrodlowy(image_path);
+        QFileInfo info(plik_zrodlowy);
+        QString filename = info.fileName();
+        QString destination = outfits_image_folder_path +"/"+filename;
+        QImage image;
+        image.load(image_path);
+        QImage image_correct_size = image.scaled(200, 200, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        image_correct_size.save(destination);
+
+        style = "border-image: url(" + destination + ");";
+
 
 
         for(auto i =0; i < used.size(); i++)
@@ -229,6 +264,7 @@ void MainWindow::on_saveButton_clicked()
             }
             QJsonObject title_details;
             title_details["pora_roku"] = pora_roku;
+            title_details["outfit_image"] =style;
             title_details["images"] = json_help;
             title_details["names"] = json_help2;
             ///

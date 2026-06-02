@@ -1,5 +1,6 @@
 #include "savedinfo.h"
 #include "ui_savedinfo.h"
+#include <QFileDialog>
 
 SavedInfo::SavedInfo(QWidget *parent)
     : QDialog(parent)
@@ -58,3 +59,25 @@ QString SavedInfo::get_title()
 {
     return title;
 }
+
+QString SavedInfo::get_path_name()
+{
+    return path_name;
+}
+
+bool SavedInfo::get_test() const
+{
+    return this->test;
+}
+
+void SavedInfo::on_pushButton_clicked()
+{
+    QString fileName = QFileDialog::getOpenFileName(this,"Wybierz zdjęcie ubrania","","Obrazy (*.png *.jpg *.jpeg)");
+
+    if (!fileName.isEmpty()) {
+        test = true;
+        path_name = fileName;
+        ui->status->setText(fileName);
+    }
+}
+
