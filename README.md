@@ -31,3 +31,10 @@ ZipCode=<your_zip_code>
 CountryCode=<your_country_code>
 ```
 5) Build and run:]
+
+
+<img width="1920" height="1140" alt="ss1" src="https://github.com/user-attachments/assets/0acc548b-bb4b-44ce-ba9a-3130dff9be42" />
+<img width="1920" height="1140" alt="ss3" src="https://github.com/user-attachments/assets/584730a1-6ebf-4972-8889-d3ee652d74ae" />
+<img width="1993" height="1137" alt="ss2" src="https://github.com/user-attachments/assets/968c3c15-d0dc-486a-9f34-f24d93681882" />
+<img width="1918" height="1140" alt="ss4" src="https://github.com/user-attachments/assets/956fde51-f2cc-424e-845d-bb51a6788734" />
+
