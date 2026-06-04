@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Saved outfits</string>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(83, 156, 83);</string>
@@ -24,7 +24,7 @@
 color: rgb(229, 104, 149);</string>
      </property>
      <property name="text">
-      <string>SAVE LIST</string>
+      <string>HALL OF FAME</string>
      </property>
     </widget>
    </item>

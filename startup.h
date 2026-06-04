@@ -8,6 +8,7 @@
 #include "washingwindow.h"
 #include "savedwindow.h"
 #include "weatherpopup.h"
+#include "infoforusers.h"
 
 namespace Ui {
 class StartUp;
@@ -34,6 +35,8 @@ private slots:
 
     void on_weather_image_clicked();
 
+    void on_pushButton_4_clicked();
+
 private:
     Ui::StartUp *ui;
     MainWindow* main;
@@ -50,6 +53,8 @@ private:
     QNetworkAccessManager* manager;
     QNetworkReply* reply;
     QByteArray jsonResponse;
+
+    InfoForUsers* info;
 
 };
 

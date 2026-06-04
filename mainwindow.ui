@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Don't forget about layers!</string>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(229, 139, 157);</string>
@@ -55,103 +55,6 @@ font: 700 18pt &quot;Ubuntu&quot;;</string>
        <property name="spacing">
         <number>30</number>
        </property>
-       <item row="2" column="0">
-        <widget class="QPushButton" name="item_main">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">image: url(:/images/red-blob.png);
-border-width: 5px;
-border-style: solid;
-border-color:  rgb(144, 166, 213);
-border-radius: 10px;</string>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="2">
-        <widget class="QPushButton" name="item_3">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">image: url(:/images/red-blob.png);
-border-width: 5px;
-border-style: solid;
-border-color:  rgb(144, 166, 213);
-border-radius: 10px;</string>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="0">
-        <widget class="QPushButton" name="top_main">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>200</horstretch>
-           <verstretch>200</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">image: url(:/images/krata-blob.png);
-border-width: 5px;
-border-style: solid;
-border-color:  rgb(203, 95, 70);
-border-radius: 10px;
-</string>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
        <item row="2" column="1">
         <widget class="QPushButton" name="item_2">
          <property name="sizePolicy">
@@ -177,6 +80,70 @@ border-radius: 10px;
 border-width: 5px;
 border-style: solid;
 border-color:  rgb(144, 166, 213);
+border-radius: 10px;</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QPushButton" name="pants_3">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">image: url(:/images/green-button-blob.png);
+border-width: 5px;
+border-style: solid;
+border-color:  rgb(40, 97, 128);
+border-radius: 10px;</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QPushButton" name="pants_main">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">image: url(:/images/green-button-blob.png);
+border-width: 5px;
+border-style: solid;
+border-color:  rgb(40, 97, 128);
 border-radius: 10px;</string>
          </property>
          <property name="text">
@@ -282,8 +249,8 @@ border-radius: 10px;
          </property>
         </widget>
        </item>
-       <item row="1" column="2">
-        <widget class="QPushButton" name="pants_3">
+       <item row="2" column="0">
+        <widget class="QPushButton" name="item_main">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
            <horstretch>200</horstretch>
@@ -303,10 +270,10 @@ border-radius: 10px;
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/green-button-blob.png);
+          <string notr="true">image: url(:/images/red-blob.png);
 border-width: 5px;
 border-style: solid;
-border-color:  rgb(40, 97, 128);
+border-color:  rgb(144, 166, 213);
 border-radius: 10px;</string>
          </property>
          <property name="text">
@@ -314,8 +281,8 @@ border-radius: 10px;</string>
          </property>
         </widget>
        </item>
-       <item row="1" column="0">
-        <widget class="QPushButton" name="pants_main">
+       <item row="0" column="0">
+        <widget class="QPushButton" name="top_main">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
            <horstretch>200</horstretch>
@@ -335,10 +302,43 @@ border-radius: 10px;</string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">image: url(:/images/green-button-blob.png);
+          <string notr="true">image: url(:/images/krata-blob.png);
 border-width: 5px;
 border-style: solid;
-border-color:  rgb(40, 97, 128);
+border-color:  rgb(203, 95, 70);
+border-radius: 10px;
+</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QPushButton" name="item_3">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>200</horstretch>
+           <verstretch>200</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>200</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">image: url(:/images/red-blob.png);
+border-width: 5px;
+border-style: solid;
+border-color:  rgb(144, 166, 213);
 border-radius: 10px;</string>
          </property>
          <property name="text">

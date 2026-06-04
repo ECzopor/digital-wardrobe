@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Your pants</string>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(58, 142, 69);</string>
@@ -60,8 +60,8 @@ color: rgb(214, 185, 99);</string>
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>890</width>
-        <height>535</height>
+        <width>884</width>
+        <height>510</height>
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout_3"/>

@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Your tops</string>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(97, 53, 131);</string>

@@ -65,6 +65,7 @@ StartUp::~StartUp()
     delete save;
     delete manager;
     delete wearher_pop_up;
+    delete info;
 }
 
 void StartUp::on_pushButton_clicked()
@@ -184,5 +185,12 @@ void StartUp::on_weather_image_clicked()
     qDebug() <<"are we here??";
 
     wearher_pop_up->show();
+}
+
+
+void StartUp::on_pushButton_4_clicked()
+{
+    info = new InfoForUsers(this);
+    info->show();
 }
 
